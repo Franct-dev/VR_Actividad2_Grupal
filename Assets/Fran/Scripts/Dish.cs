@@ -84,12 +84,16 @@ public class Dish : MonoBehaviour
         //añade el objeto de la receta al platico
         AddRecipeObject(recipeObj);
     }
-
     void AddRecipeObject(RecipeObject recipeObj)
     {
         completedRecipeObject = recipeObj;
-        //emparenta el objeto para que se vaya con el platico
-        recipeObj.transform.SetParent(transform);
+    }
+
+    //se llama al completar el pedido para "limpiar" el plato de lo que tuviera encima
+    public void ClearDish()
+    {
+        completedRecipeObject.DetachFromDish();
+        completedRecipeObject = null;
     }
 
     //detecta si se acercan ingredientes al plato

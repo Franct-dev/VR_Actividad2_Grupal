@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Coke
   m_EditorClassIdentifier: Assembly-CSharp::DrinkData
   Name: COCA COLA ESPUMA
-  Icon: {fileID: 21300000, guid: 8045a086e8d28e94da26379c6806ab8b, type: 3}
+  Icon: {fileID: 21300000, guid: 8839c431a341cee40be4458b31f4fa02, type: 3}

@@ -8,10 +8,15 @@ public class KitchenCoordinator : MonoBehaviour
     [SerializeField] private Dish dish;
     [SerializeField] private Tray tray;
 
+    [SerializeField] private ResetableObject[] resetables;
+
     private void Start()
     {
         orderManager.InitializeRecipes(recipeManager.AllRecipes);
         orderManager.GenerateOrder();
+
+        //busca todos los ResetableObject que haya en la escena, aunque estén desactivados
+        resetables = FindObjectsByType<ResetableObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
     }
 
     //se llama en el callback del plato de ingredientes cambiados para comprobar cada vez si se ha hecho alguna receta completa
@@ -39,11 +44,28 @@ public class KitchenCoordinator : MonoBehaviour
         if (correctOrder == true)
         {
             Debug.Log("ORDER COMPLETED!!!");
+
+            //aprovechar este momento para cosas que puede gestionar este script cuando se completa un pedido, así no se añaden mil cosas al evento innecesariamente
+            CompleteOrder();
+
+            //ahora sí, llamar al eventico
             orderManager.CompleteOrder();
         }
         else
         {
             Debug.Log("Wrong order. Please check details");
+        }
+    }
+
+    //todo lo que tiene que hacer que no sea llamar al evento del OrderManager
+    void CompleteOrder()
+    {
+        //limpiar el platico
+        dish.ClearDish();
+        //resetear todos los objetos reseteables, todo el mundo a su puta casa
+        for (int i = 0; i < resetables.Length; i++)
+        {
+            resetables[i].ResetObject();
         }
     }
 

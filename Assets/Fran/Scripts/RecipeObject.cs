@@ -11,5 +11,12 @@ public class RecipeObject : MonoBehaviour
         //auto actívate payaso, que puedes hacerlo, no me seas mierdaseca
         gameObject.SetActive(true);
         transform.position = dish.transform.position + Vector3.up * 0.5f;
+        transform.SetParent(dish.transform);
+    }
+
+    public void DetachFromDish()
+    {
+        transform.SetParent(null);
+        gameObject.SetActive(false);
     }
 }
