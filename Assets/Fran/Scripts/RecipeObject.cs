@@ -14,9 +14,17 @@ public class RecipeObject : MonoBehaviour
         transform.SetParent(dish.transform);
     }
 
+    //lo "suelta" del plato porque lo ha cogido
     public void DetachFromDish()
     {
         transform.SetParent(null);
+
+    }
+
+    //lo quita del plato porque ya se ha completado un pedido
+    public void RemoveFromDish()
+    {
+        DetachFromDish();
         gameObject.SetActive(false);
     }
 }

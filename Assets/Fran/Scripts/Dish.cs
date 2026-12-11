@@ -7,9 +7,9 @@ public class Dish : MonoBehaviour
 {
     [SerializeField] private List<Ingredient> ingredients = new();
 
-    public event Action<List<Ingredient>> onIngredientsChanged;
+    [SerializeField] private RecipeObject completedRecipeObject;
 
-    private RecipeObject completedRecipeObject;
+    public event Action<List<Ingredient>> onIngredientsChanged;
 
     //para poder leer los datos de la receta completada desde otros scripts
     public RecipeData Data => completedRecipeObject.Data;
@@ -84,15 +84,18 @@ public class Dish : MonoBehaviour
         //añade el objeto de la receta al platico
         AddRecipeObject(recipeObj);
     }
+
+    //se asigna el objeto y lo coloca
     void AddRecipeObject(RecipeObject recipeObj)
     {
         completedRecipeObject = recipeObj;
+        completedRecipeObject.PlaceOnDish(this);
     }
 
     //se llama al completar el pedido para "limpiar" el plato de lo que tuviera encima
     public void ClearDish()
     {
-        completedRecipeObject.DetachFromDish();
+        completedRecipeObject.RemoveFromDish();
         completedRecipeObject = null;
     }
 
@@ -119,6 +122,8 @@ public class Dish : MonoBehaviour
         }
         if(other.TryGetComponent(out RecipeObject recipeObj))
         {
+            //lo suelta para que pueda usarse como objeto aparte
+            completedRecipeObject.DetachFromDish();
             completedRecipeObject = null;
         }
     }

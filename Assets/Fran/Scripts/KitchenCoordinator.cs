@@ -30,8 +30,7 @@ public class KitchenCoordinator : MonoBehaviour
             return;
         }
 
-        //coloca el objeto en el plato y al plato le asigna el objeto
-        recipeObj.PlaceOnDish(dish);
+        //asigna el objeto completo de la receta al plato
         dish.CompleteRecipe(recipeObj);
     }
 
