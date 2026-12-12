@@ -9,6 +9,8 @@ public class Dish : MonoBehaviour
 
     [SerializeField] private RecipeObject completedRecipeObject;
 
+    public Transform PlacePoint;
+
     public event Action<List<Ingredient>> onIngredientsChanged;
 
     //para poder leer los datos de la receta completada desde otros scripts

@@ -4,7 +4,7 @@ public class Tray : MonoBehaviour
 {
     [SerializeField] private Dish currentDish;
     [SerializeField] private Drink currentDrink;
-    [SerializeField] private Transform dishPlacePosition, drinkPlacePosition;
+    public Transform DrinkPlacePoint;
 
     public event System.Action<RecipeData, DrinkData> OnBellPressed;
 
@@ -15,7 +15,6 @@ public class Tray : MonoBehaviour
         if (currentDish != null) return;
 
         currentDish = dish;
-        currentDish.transform.position = dishPlacePosition.position;
     }
 
     void TryPlaceDrink(Drink drink)
@@ -23,7 +22,7 @@ public class Tray : MonoBehaviour
         if (currentDrink != null) return;
 
         currentDrink = drink;
-        currentDrink.transform.position = drinkPlacePosition.position;
+        currentDrink.PlaceOnTray(this);
     }
 
     void TryRemoveDish(Dish dish)

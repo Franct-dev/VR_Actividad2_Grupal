@@ -27,4 +27,12 @@ public class ResetableObject : MonoBehaviour
         //por si acaso se desactiva el objeto (como los ingredientes)
         gameObject.SetActive(true);
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.collider.CompareTag("ground"))
+        {
+            ResetObject();
+        }
+    }
 }
