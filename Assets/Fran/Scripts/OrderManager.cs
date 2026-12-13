@@ -53,6 +53,9 @@ public class OrderManager : MonoBehaviour
     public event Action<Order> OnOrderGenerated;
     public event Action<Order> OnOrderCompleted;
 
+    //para que los tres primeros pedidos sean una receta de cada tipo en orden, los demás ya aleatorios
+    private int orderCount;
+
     //inicializa la lista de recetas que hay en el RecipeManager (lo hace el Coordinator)
     public void InitializeRecipes(RecipeData[] recipes)
     {
@@ -64,6 +67,15 @@ public class OrderManager : MonoBehaviour
     {
         RecipeData randomRecipe = allRecipes[UnityEngine.Random.Range(0, allRecipes.Length)];
         DrinkData randomDrink = allDrinks[UnityEngine.Random.Range(0, allDrinks.Length)];
+        
+        //garantizar los tres primeros pedidos con cada tipo de receta en orden
+        if(orderCount <= 2)
+        {
+            randomRecipe = allRecipes[orderCount];
+        }
+
+        orderCount++;
+
         currentOrder = new Order(randomRecipe, randomDrink);
         NotifyOrder();
     }
