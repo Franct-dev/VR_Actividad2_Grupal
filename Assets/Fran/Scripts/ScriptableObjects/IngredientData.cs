@@ -11,4 +11,12 @@ public class IngredientData : ScriptableObject
 {
     public string Name = "Ingredient";
     public IngredientType Type;
+    public bool RequiresCooking = false;
+    public Material CookedMaterial;
+
+
+    public bool CanBeCooked()
+    {
+        return Type != IngredientType.Bread;
+    }
 }

@@ -61,6 +61,8 @@ public class KitchenCoordinator : MonoBehaviour
     {
         //limpiar el platico
         dish.ClearDish();
+        //limpiar la bandejica
+        tray.Clear();
         //resetear todos los objetos reseteables, todo el mundo a su puta casa
         for (int i = 0; i < resetables.Length; i++)
         {

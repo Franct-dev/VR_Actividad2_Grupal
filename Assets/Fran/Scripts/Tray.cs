@@ -73,6 +73,13 @@ public class Tray : MonoBehaviour
 
     #endregion
 
+    public void Clear()
+    {
+        TryRemoveDish(currentDish);
+        currentDrink.RemoveFromTray();
+        currentDrink = null;
+    }
+
     //se llama al pulsar el timbresito, ding ding ding tocadita de pelotas
     public void RingBell()
     {

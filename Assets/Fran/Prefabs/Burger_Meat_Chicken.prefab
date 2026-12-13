@@ -14,19 +14,19 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: c8e33803dfe33d147a1394b890869d51, type: 2}
     - target: {fileID: 4226298488540514938, guid: 28fe3774a3b46574ebb19271ffd8b685, type: 3}
       propertyPath: m_Name
-      value: Burger_Meat_Chicken Variant
+      value: Burger_Meat_Chicken
       objectReference: {fileID: 0}
     - target: {fileID: 5439520328535995038, guid: 28fe3774a3b46574ebb19271ffd8b685, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.625
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5439520328535995038, guid: 28fe3774a3b46574ebb19271ffd8b685, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.37
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5439520328535995038, guid: 28fe3774a3b46574ebb19271ffd8b685, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.0219998
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5439520328535995038, guid: 28fe3774a3b46574ebb19271ffd8b685, type: 3}
       propertyPath: m_LocalRotation.w
@@ -56,10 +56,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5687202642100157078, guid: 28fe3774a3b46574ebb19271ffd8b685, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 7403095413708039737, guid: 09159a8a4c0aea64fafd9f03ea500eaf, type: 3}
     - target: {fileID: 7143762524124042066, guid: 28fe3774a3b46574ebb19271ffd8b685, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 7081d1a4b96818d47873117f6dd7841e, type: 2}
+      objectReference: {fileID: 2100000, guid: 458e6617561bbb442b4e724052f778b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

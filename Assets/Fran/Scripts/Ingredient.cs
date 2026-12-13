@@ -2,9 +2,16 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+public enum CookingPoint
+{
+    Raw, Cooked, Burned
+}
+
 public class Ingredient : MonoBehaviour
 {
     [SerializeField] private IngredientData ingredientData;
+
+    public CookingPoint cookingPoint;
 
     public IngredientData Data => ingredientData;
 
@@ -12,6 +19,9 @@ public class Ingredient : MonoBehaviour
     protected XRGrabInteractable grabInteractable;
 
     protected RigidbodyConstraints originalConstraints;
+
+    protected Renderer rend;
+    protected Material originalMat;
 
     protected void Start()
     {
@@ -21,6 +31,13 @@ public class Ingredient : MonoBehaviour
         grabInteractable.selectEntered.AddListener(HandleGrabbed);
 
         originalConstraints = rb.constraints;
+
+        //si puede cocinarse, se guardan su renderer y el material original
+        if(Data && Data.CanBeCooked() == true)
+        {
+            rend = GetComponentInChildren<Renderer>();
+            originalMat = rend.sharedMaterial;
+        }
     }
 
     public void PlaceOnDish(Dish dish)
@@ -37,6 +54,11 @@ public class Ingredient : MonoBehaviour
     {
         transform.SetParent(null);
         RestorePhysics();
+        //si se puede cocinar, lo devuelve a estado Crudo
+        if(Data && Data.CanBeCooked() == true)
+        {
+            RestoreCookingPoint();
+        }
     }
 
     protected void HandleGrabbed(SelectEnterEventArgs args)
@@ -52,5 +74,23 @@ public class Ingredient : MonoBehaviour
     protected void RestorePhysics()
     {
         rb.constraints = originalConstraints;
+    }
+
+    //solo para ingredientes que se cocinan
+    public void Cook()
+    {
+        cookingPoint = CookingPoint.Cooked;
+        rend.material = Data.CookedMaterial;
+    }
+
+    void RestoreCookingPoint()
+    {
+        cookingPoint = CookingPoint.Raw;
+        rend.material = originalMat;
+    }
+
+    public bool IsCooked()
+    {
+        return cookingPoint == CookingPoint.Cooked;
     }
 }

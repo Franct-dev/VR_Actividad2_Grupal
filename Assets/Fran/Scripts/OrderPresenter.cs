@@ -4,12 +4,12 @@ using UnityEngine.UI;
 public class OrderPresenter : MonoBehaviour
 {
     [SerializeField] private OrderManager orderManager;
-    [SerializeField] private Image recipeIconImg, drinkIconImg;
+    [SerializeField] private SpriteRenderer recipeIcon, drinkIcon;
 
     void DisplayOrder(Order order)
     {
-        recipeIconImg.sprite = order.Recipe.Icon;
-        drinkIconImg.sprite = order.Drink.Icon;
+        recipeIcon.sprite = order.Recipe.Icon;
+        drinkIcon.sprite = order.Drink.Icon;
     }
 
     private void OnEnable()

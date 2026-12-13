@@ -21,9 +21,9 @@ public class Dish : MonoBehaviour
     {
         ingredients.Add(ing);
 
-        onIngredientsChanged?.Invoke(new List<Ingredient>(ingredients));
-
         ing.PlaceOnDish(this);
+
+        onIngredientsChanged?.Invoke(new List<Ingredient>(ingredients));
 
         Debug.Log($"Ingredient {ing.Data.Name} added to dish");
     }
@@ -53,8 +53,21 @@ public class Dish : MonoBehaviour
             return false;
         }
 
+        //si es una bebida, no puede añadirse
+        if(ing is Drink)
+        {
+            return false;
+        }
+
         if (ingredients.Contains(ing) == true)
         {
+            return false;
+        }
+
+        //comprueba si el ingrediente debe estar cocinado y si lo está
+        if (ing.Data && ing.Data.RequiresCooking == true && ing.IsCooked() == false)
+        {
+            Debug.Log($"Ingredient {ing} requires cooking");
             return false;
         }
 
@@ -77,12 +90,9 @@ public class Dish : MonoBehaviour
     //completa la receta del plato, añade su objeto y limpia los ingredientes de la lista
     public void CompleteRecipe(RecipeObject recipeObj)
     {
-        for (int i = 0; i < ingredients.Count; i++)
-        {
-            ingredients[i].gameObject.SetActive(false);
-        }
+        //quita los ingredientes del plato
+        ClearIngredients();
 
-        ingredients.Clear();
         //añade el objeto de la receta al platico
         AddRecipeObject(recipeObj);
     }
@@ -99,6 +109,17 @@ public class Dish : MonoBehaviour
     {
         completedRecipeObject.RemoveFromDish();
         completedRecipeObject = null;
+    }
+
+    //quita todos los ingredientes del plato cuando se han usado para formar una receta
+    void ClearIngredients()
+    {
+        foreach (Ingredient ing in ingredients)
+        {
+            ing.RemoveFromDish();
+            ing.gameObject.SetActive(false);
+        }
+        ingredients.Clear();
     }
 
     //detecta si se acercan ingredientes al plato

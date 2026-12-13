@@ -7,11 +7,12 @@ public class RecipeData : ScriptableObject
 {
     public List<IngredientData> ingredients;
     public Sprite Icon;
+    public int ScorePoints = 100;
 
-    public bool IsCorrectRecipe(List<IngredientData> ing)
+    public bool IsCorrectRecipe(List<IngredientData> ings)
     {
-        ing = ing.OrderBy(i => i.Name).ToList();
-        return ingredients.SequenceEqual(ing);
+        ings = ings.OrderBy(i => i.Name).ToList();
+        return ingredients.SequenceEqual(ings);
     }
 
     private void OnValidate()

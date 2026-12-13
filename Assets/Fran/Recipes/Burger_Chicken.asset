@@ -16,3 +16,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a6e29528c15d3544f89becc09bc9ead2, type: 2}
   - {fileID: 11400000, guid: c8e33803dfe33d147a1394b890869d51, type: 2}
   Icon: {fileID: 21300000, guid: c3cbdb5ec1cae9d48adabfa01892e64d, type: 3}
+  ScorePoints: 150

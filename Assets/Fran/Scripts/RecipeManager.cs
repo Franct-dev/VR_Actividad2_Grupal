@@ -18,6 +18,16 @@ public class RecipeManager : MonoBehaviour
             ingredientDatas.Add(ingredients[i].Data);
         }
 
+        //comprobar si algún ingrediente requiere cocinado y lo está
+        //foreach (var ingredient in ingredients)
+        //{
+        //    if(ingredient.Data.RequiresCooking == true && ingredient.IsCooked() == false)
+        //    {
+        //        Debug.Log($"Ingredient {ingredient} requires cooking");
+        //        return null;
+        //    }
+        //}
+
         //Ver si alguna receta coincide
         RecipeData correctRecipe = null;
         for (int i = 0; i < allRecipes.Length; i++)

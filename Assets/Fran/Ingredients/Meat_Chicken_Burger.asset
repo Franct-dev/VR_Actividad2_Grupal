@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
   Name: Chicken Burger Meat
   Type: 1
+  RequiresCooking: 1
+  CookedMaterial: {fileID: 2100000, guid: 81cd326f5239bc742951aa79f3e1280a, type: 2}
