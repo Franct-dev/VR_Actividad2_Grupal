@@ -1,16 +1,16 @@
 using UnityEngine;
-public enum IngredientType
+public enum IngredientKind
 {
     PanBurguer,
     CarneBurguer,
 }
-public class Ingredient : MonoBehaviour
+public class IngredientObject : MonoBehaviour
 {
     [Tooltip("Qué ingrediente es este objeto")]
-    public IngredientType type;
+    public IngredientKind type;
 
     [Tooltip("Con qué ingrediente se combina")]
-    public IngredientType combineWith;
+    public IngredientKind combineWith;
 
     [Tooltip("Prefab que aparece al juntarlos")]
     public GameObject prefabResult;
@@ -23,7 +23,7 @@ public class Ingredient : MonoBehaviour
     void OnCollisionEnter(Collision collision) {
         if (used || prefabResult == null) return;
 
-        var other = collision.collider.GetComponentInParent<Ingredient>();
+        var other = collision.collider.GetComponentInParent<IngredientObject>();
         if (other == null || other.used) return;
         if (other.type != combineWith) return;
         if (collision.relativeVelocity.magnitude < minSpeed) return;
